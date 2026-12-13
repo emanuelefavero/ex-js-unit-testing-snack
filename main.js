@@ -8,3 +8,7 @@ export const getInitials = fullName => {
 export const createSlug = str => {
   return str.toLowerCase();
 };
+
+export const average = nums => {
+  return nums.reduce((acc, curr) => acc + curr / nums.length, 0);
+};
