@@ -1,4 +1,10 @@
-import { getInitials, createSlug, average, isPalindrome } from './main';
+import {
+  getInitials,
+  createSlug,
+  average,
+  isPalindrome,
+  findPostById,
+} from './main';
 
 describe('getInitials', () => {
   // SNACK 1
@@ -43,5 +49,48 @@ describe('isPalindrome', () => {
     expect(isPalindrome('anna')).toBe(true);
     expect(isPalindrome('ciao')).toBe(false);
     expect(isPalindrome('A man, a plan, a canal: Panama')).toBe(true);
+  });
+});
+
+describe('posts', () => {
+  let posts;
+
+  beforeEach(() => {
+    posts = [
+      { id: 1, title: 'Titolo 1', slug: 'titolo-1' },
+      { id: 2, title: 'Titolo 2', slug: 'titolo-2' },
+      { id: 3, title: 'Titolo 3', slug: 'titolo-3' },
+    ];
+  });
+
+  afterEach(() => {
+    posts = [];
+  });
+
+  describe('findPostById', () => {
+    test("restituisce il post corretto dato l'array di post e l'id", () => {
+      expect(findPostById(posts, 2)).toEqual({
+        id: 2,
+        title: 'Titolo 2',
+        slug: 'titolo-2',
+      });
+    });
+
+    test('restituisce undefined se il post non è stato trovato', () => {
+      expect(findPostById(posts, 4)).toBeUndefined();
+    });
+
+    test('lancia un errore se i posts non hanno le chiavi corrette', () => {
+      const invalidPosts = [{ id: 1, title: 'Titolo 1' }];
+      expect(() => findPostById(invalidPosts, 1)).toThrow(
+        'Struttura `posts` non valida',
+      );
+    });
+
+    test("lancia un errore se l'id non è un numero", () => {
+      expect(() => findPostById(posts, '2')).toThrow(
+        '`id` deve essere un numero',
+      );
+    });
   });
 });
