@@ -1,4 +1,4 @@
-import { getInitials, createSlug, average } from './main';
+import { getInitials, createSlug, average, isPalindrome } from './main';
 
 describe('getInitials', () => {
   // SNACK 1
@@ -26,5 +26,13 @@ describe('average', () => {
     expect(average([1, 2])).toBe(1.5);
     expect(average([5, 5])).toBe(5);
     expect(average([])).toBe(0);
+  });
+});
+
+describe('isPalindrome', () => {
+  test('verifica se una stringa è un palindromo', () => {
+    expect(isPalindrome('anna')).toBe(true);
+    expect(isPalindrome('ciao')).toBe(false);
+    expect(isPalindrome('A man, a plan, a canal: Panama')).toBe(true);
   });
 });
