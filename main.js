@@ -1,4 +1,10 @@
-import { validatePosts, validatePost, validateId } from './utils/posts.js';
+import {
+  validatePosts,
+  validatePost,
+  validateId,
+  validateUniqueId,
+  validateUniqueSlug,
+} from './utils/posts.js';
 
 export const getInitials = fullName =>
   fullName
@@ -42,6 +48,8 @@ export const findPostById = (posts, id) => {
 export const addPost = (posts, newPost) => {
   if (!validatePost(newPost)) throw new Error('Struttura `newPost` non valida');
   if (!validatePosts(posts)) throw new Error('Struttura `posts` non valida');
+  if (validateUniqueId(posts, newPost)) throw new Error('Id già esistente');
+  if (validateUniqueSlug(posts, newPost)) throw new Error('Slug già esistente');
   posts.push(newPost);
 };
 

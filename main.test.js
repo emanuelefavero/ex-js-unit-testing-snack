@@ -116,6 +116,16 @@ describe('posts', () => {
         'Struttura `posts` non valida',
       );
     });
+
+    test('Se si tenta di aggiungere un post con un id o uno slug già esistente, la funzione addPost deve lanciare un errore.', () => {
+      const duplicateIdPost = { id: 1, title: 'Titolo 1', slug: 'titolo-1' };
+      const duplicateSlugPost = { id: 4, title: 'Titolo 4', slug: 'titolo-1' };
+
+      expect(() => addPost(posts, duplicateIdPost)).toThrow('Id già esistente');
+      expect(() => addPost(posts, duplicateSlugPost)).toThrow(
+        'Slug già esistente',
+      );
+    });
   });
 
   describe('removePost', () => {
