@@ -4,7 +4,7 @@ export const getInitials = fullName =>
     .map(name => name[0].toUpperCase())
     .join('');
 
-export const createSlug = str => str.toLowerCase();
+export const createSlug = str => str.split(' ').join('-').toLowerCase();
 
 export const average = nums =>
   nums.reduce((acc, curr) => acc + curr / nums.length, 0);
