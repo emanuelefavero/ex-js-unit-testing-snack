@@ -11,6 +11,7 @@ import {
 describe('getInitials', () => {
   test('restituisce le iniziali di un nome completo', () => {
     expect(getInitials('Emanuele Favero')).toBe('EF');
+    expect(getInitials('  Emanuele   Favero  ')).toBe('EF');
   });
 });
 

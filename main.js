@@ -9,6 +9,7 @@ import {
 export const getInitials = fullName =>
   fullName
     .split(' ')
+    .filter(Boolean) // rimuove stringhe vuote tra gli spazi multipli "   "
     .map(name => name[0].toUpperCase())
     .join('');
 
