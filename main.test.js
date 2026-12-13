@@ -4,6 +4,8 @@ import {
   average,
   isPalindrome,
   findPostById,
+  addPost,
+  removePost,
 } from './main';
 
 describe('getInitials', () => {
@@ -86,6 +88,45 @@ describe('posts', () => {
       expect(() => findPostById(posts, '2')).toThrow(
         '`id` deve essere un numero',
       );
+    });
+  });
+
+  describe('addPost', () => {
+    test("dopo aver aggiunto un nuovo post, l'array `posts` contiene il nuovo post", () => {
+      const newPost = { id: 4, title: 'Titolo 4', slug: 'titolo-4' };
+      const initialLength = posts.length;
+
+      addPost(posts, newPost);
+
+      expect(posts).toHaveLength(initialLength + 1);
+      expect(posts).toContainEqual(newPost);
+    });
+
+    test('lancia un errore se il nuovo post non ha le chiavi corrette', () => {
+      const invalidPost = { id: 5, title: 'Titolo 5' };
+      expect(() => addPost(posts, invalidPost)).toThrow(
+        'Struttura `newPost` non valida',
+      );
+    });
+
+    test("lancia un errore se l'array di posts non ha le chiavi corrette", () => {
+      const invalidPosts = [{ id: 1, title: 'Titolo 1' }];
+      const newPost = { id: 4, title: 'Titolo 4', slug: 'titolo-4' };
+      expect(() => addPost(invalidPosts, newPost)).toThrow(
+        'Struttura `posts` non valida',
+      );
+    });
+  });
+
+  describe('removePost', () => {
+    test("dopo aver rimosso un post, l'array `posts` deve contenere un elemento in meno", () => {
+      const postToRemove = posts[1];
+      const initialLength = posts.length;
+
+      removePost(posts, postToRemove.id);
+
+      expect(posts).toHaveLength(initialLength - 1);
+      expect(posts).not.toContainEqual(postToRemove);
     });
   });
 });

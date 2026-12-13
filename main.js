@@ -1,4 +1,4 @@
-import { validatePosts } from './utils/posts.js';
+import { validatePosts, validatePost, validateId } from './utils/posts.js';
 
 export const getInitials = fullName =>
   fullName
@@ -34,7 +34,21 @@ export const isPalindrome = str => {
 export const findPostById = (posts, id) => {
   if (!validatePosts(posts)) throw new Error('Struttura `posts` non valida');
 
-  if (typeof id !== 'number') throw new Error('`id` deve essere un numero');
+  if (!validateId(id)) throw new Error('`id` deve essere un numero');
 
   return posts.find(p => p.id === id);
+};
+
+export const addPost = (posts, newPost) => {
+  if (!validatePost(newPost)) throw new Error('Struttura `newPost` non valida');
+  if (!validatePosts(posts)) throw new Error('Struttura `posts` non valida');
+  posts.push(newPost);
+};
+
+export const removePost = (posts, id) => {
+  if (!validatePosts(posts)) throw new Error('Struttura `posts` non valida');
+  if (!validateId(id)) throw new Error('`id` deve essere un numero');
+
+  const index = posts.findIndex(p => p.id === id);
+  if (index !== -1) posts.splice(index, 1);
 };
