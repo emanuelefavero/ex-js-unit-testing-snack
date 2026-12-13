@@ -16,7 +16,12 @@ export const createSlug = (str, posts = []) => {
   if (typeof str !== 'string' || !str.trim())
     throw new Error('Titolo non valido');
 
-  const baseSlug = str.trim().toLowerCase().replaceAll(' ', '-');
+  const baseSlug = str
+    .trim()
+    .toLowerCase()
+    .normalize('NFD') // caratteri accentati -> carattere base + diacritico
+    .replace(/\p{Diacritic}/gu, '') // rimuove i caratteri diacritici
+    .replaceAll(' ', '-');
 
   let slug = baseSlug;
   let counter = 1;

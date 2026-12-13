@@ -49,7 +49,7 @@ describe('posts', () => {
 
   describe('createSlug', () => {
     test('restituisce una stringa in lowercase', () => {
-      expect(createSlug('Ciao')).toBe('ciao');
+      expect(createSlug('Questo è un test')).toBe('questo-e-un-test');
     });
 
     test('sostituisce gli spazi con -', () => {
