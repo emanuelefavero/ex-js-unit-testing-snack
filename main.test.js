@@ -14,23 +14,6 @@ describe('getInitials', () => {
   });
 });
 
-describe('createSlug', () => {
-  test('restituisce una stringa in lowercase', () => {
-    expect(createSlug('Ciao')).toBe('ciao');
-  });
-
-  test('sostituisce gli spazi con -', () => {
-    expect(createSlug('Il mio slug')).toBe('il-mio-slug');
-  });
-
-  test('lancia un errore se il titolo è vuoto o non valido', () => {
-    const errorMessage = 'Titolo non valido';
-    expect(() => createSlug('')).toThrow(errorMessage);
-    expect(() => createSlug('   ')).toThrow(errorMessage);
-    expect(() => createSlug(1)).toThrow(errorMessage);
-  });
-});
-
 describe('average', () => {
   test('calcola la media aritmetica di un array di numeri', () => {
     expect(average([10, 20, 30])).toBe(20);
@@ -63,6 +46,28 @@ describe('posts', () => {
   // afterEach(() => {
   //   posts = [];
   // });
+
+  describe('createSlug', () => {
+    test('restituisce una stringa in lowercase', () => {
+      expect(createSlug('Ciao')).toBe('ciao');
+    });
+
+    test('sostituisce gli spazi con -', () => {
+      expect(createSlug('Il mio slug')).toBe('il-mio-slug');
+    });
+
+    test('lancia un errore se il titolo è vuoto o non valido', () => {
+      const errorMessage = 'Titolo non valido';
+      expect(() => createSlug('')).toThrow(errorMessage);
+      expect(() => createSlug('   ')).toThrow(errorMessage);
+      expect(() => createSlug(1)).toThrow(errorMessage);
+    });
+
+    test('incrementa il suffisso finché lo slug esiste già in `posts`', () => {
+      expect(createSlug('Titolo 2', posts)).toBe('titolo-2-1');
+      expect(createSlug('Titolo 4', posts)).toBe('titolo-4');
+    });
+  });
 
   describe('findPostById', () => {
     test("restituisce il post corretto dato l'array di post e l'id", () => {

@@ -12,11 +12,20 @@ export const getInitials = fullName =>
     .map(name => name[0].toUpperCase())
     .join('');
 
-export const createSlug = str => {
+export const createSlug = (str, posts = []) => {
   if (typeof str !== 'string' || !str.trim())
     throw new Error('Titolo non valido');
 
-  return str.trim().toLowerCase().replaceAll(' ', '-');
+  const baseSlug = str.trim().toLowerCase().replaceAll(' ', '-');
+
+  let slug = baseSlug;
+  let counter = 1;
+
+  while (posts.some(post => post.slug === slug)) {
+    slug = `${baseSlug}-${counter++}`;
+  }
+
+  return slug;
 };
 
 export const average = nums =>
