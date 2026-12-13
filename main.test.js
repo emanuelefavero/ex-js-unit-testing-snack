@@ -8,6 +8,9 @@ import {
   removePost,
 } from './main';
 
+// TIP: Snack 2 moved below, grouped with `posts` tests ↓
+
+// Snack 1
 describe('getInitials', () => {
   test('restituisce le iniziali di un nome completo', () => {
     expect(getInitials('Emanuele Favero')).toBe('EF');
@@ -15,6 +18,7 @@ describe('getInitials', () => {
   });
 });
 
+// Snack 3
 describe('average', () => {
   test('calcola la media aritmetica di un array di numeri', () => {
     expect(average([10, 20, 30])).toBe(20);
@@ -24,6 +28,7 @@ describe('average', () => {
   });
 });
 
+// Snack 5
 describe('isPalindrome', () => {
   test('verifica se una stringa è un palindromo', () => {
     expect(isPalindrome('anna')).toBe(true);
@@ -48,15 +53,18 @@ describe('posts', () => {
   //   posts = [];
   // });
 
+  // Snack 2
   describe('createSlug', () => {
     test('restituisce una stringa in lowercase', () => {
       expect(createSlug('Questo è un test')).toBe('questo-e-un-test');
     });
 
+    // Snack 4
     test('sostituisce gli spazi con -', () => {
       expect(createSlug('Il mio slug')).toBe('il-mio-slug');
     });
 
+    // Snack 6
     test('lancia un errore se il titolo è vuoto o non valido', () => {
       const errorMessage = 'Titolo non valido';
       expect(() => createSlug('')).toThrow(errorMessage);
@@ -64,12 +72,14 @@ describe('posts', () => {
       expect(() => createSlug(1)).toThrow(errorMessage);
     });
 
-    test('incrementa il suffisso finché lo slug esiste già in `posts`', () => {
+    // Snack 10 (Bonus)
+    test('Se viene passato un array di post come secondo argomento, incrementa il suffisso se lo slug esiste già', () => {
       expect(createSlug('Titolo 2', posts)).toBe('titolo-2-1');
       expect(createSlug('Titolo 4', posts)).toBe('titolo-4');
     });
   });
 
+  // Snack 7
   describe('findPostById', () => {
     test("restituisce il post corretto dato l'array di post e l'id", () => {
       expect(findPostById(posts, 2)).toEqual({
@@ -97,6 +107,7 @@ describe('posts', () => {
     });
   });
 
+  // Snack 8A (Bonus)
   describe('addPost', () => {
     test("dopo aver aggiunto un nuovo post, l'array `posts` contiene il nuovo post", () => {
       const newPost = { id: 4, title: 'Titolo 4', slug: 'titolo-4' };
@@ -123,6 +134,7 @@ describe('posts', () => {
       );
     });
 
+    // Snack 9 (Bonus)
     test('Se si tenta di aggiungere un post con un id o uno slug già esistente, la funzione addPost deve lanciare un errore.', () => {
       const duplicateIdPost = { id: 1, title: 'Titolo 1', slug: 'titolo-1' };
       const duplicateSlugPost = { id: 4, title: 'Titolo 4', slug: 'titolo-1' };
@@ -134,6 +146,7 @@ describe('posts', () => {
     });
   });
 
+  // Snack 8B (Bonus)
   describe('removePost', () => {
     test("dopo aver rimosso un post, l'array `posts` deve contenere un elemento in meno", () => {
       const postToRemove = posts[1];
