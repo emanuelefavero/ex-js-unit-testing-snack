@@ -10,7 +10,7 @@ export const getInitials = fullName =>
   fullName
     .split(' ')
     .filter(Boolean) // rimuove stringhe vuote tra gli spazi multipli "   "
-    .map(name => name[0].toUpperCase())
+    .map(name => name.charAt(0).toUpperCase() + '.')
     .join('');
 
 export const createSlug = (str, posts = []) => {
