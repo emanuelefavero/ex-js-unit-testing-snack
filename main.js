@@ -45,7 +45,7 @@ export const average = nums => {
 };
 
 export const isPalindrome = str => {
-  const s = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const s = str.toLowerCase().replace(/[^a-z0-9]/g, ''); // alphanumeric only
 
   let left = 0;
   let right = s.length - 1;
@@ -61,10 +61,9 @@ export const isPalindrome = str => {
 
 export const findPostById = (posts, id) => {
   if (!validatePosts(posts)) throw new Error('Struttura `posts` non valida');
+  if (!validateId(id)) throw new Error(`"${id}" non è un id valido`);
 
-  if (!validateId(id)) throw new Error('`id` deve essere un numero');
-
-  return posts.find(p => p.id === id);
+  return posts.find(p => p.id === id); // .find returns undefined if not found
 };
 
 export const addPost = (posts, newPost) => {
@@ -77,7 +76,7 @@ export const addPost = (posts, newPost) => {
 
 export const removePost = (posts, id) => {
   if (!validatePosts(posts)) throw new Error('Struttura `posts` non valida');
-  if (!validateId(id)) throw new Error('`id` deve essere un numero');
+  if (!validateId(id)) throw new Error(`"${id}" non è un id valido`);
 
   const index = posts.findIndex(p => p.id === id);
   if (index !== -1) posts.splice(index, 1);

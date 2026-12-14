@@ -107,9 +107,7 @@ describe('posts', () => {
     });
 
     test("lancia un errore se l'id non è un numero", () => {
-      expect(() => findPostById(posts, '2')).toThrow(
-        '`id` deve essere un numero',
-      );
+      expect(() => findPostById(posts, '2')).toThrow('"2" non è un id valido');
     });
   });
 
