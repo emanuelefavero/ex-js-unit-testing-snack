@@ -26,6 +26,12 @@ describe('average', () => {
     expect(average([5, 5])).toBe(5);
     expect(average([])).toBe(0);
   });
+
+  test('lancia un errore se uno degli elementi array non è un numero', () => {
+    expect(() => average([5, '5'])).toThrow(
+      'Tutti gli elementi devono essere numeri',
+    );
+  });
 });
 
 // Snack 5

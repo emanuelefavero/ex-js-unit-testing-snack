@@ -35,7 +35,10 @@ export const createSlug = (str, posts = []) => {
 };
 
 export const average = nums => {
-  if (nums.length === 0) return 0;
+  if (!nums || nums.length === 0) return 0;
+
+  const hasNonNumber = nums.some(num => typeof num !== 'number');
+  if (hasNonNumber) throw new Error('Tutti gli elementi devono essere numeri');
 
   const sum = nums.reduce((total, num) => total + num, 0);
   return sum / nums.length;
