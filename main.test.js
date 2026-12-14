@@ -54,11 +54,6 @@ describe('posts', () => {
     ];
   });
 
-  // TIP: Non necessario, beforeEach ri-assegna già `posts`
-  // afterEach(() => {
-  //   posts = [];
-  // });
-
   // Snack 2
   describe('createSlug', () => {
     test('restituisce una stringa in lowercase', () => {
