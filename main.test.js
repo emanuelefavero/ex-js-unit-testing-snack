@@ -77,6 +77,16 @@ describe('posts', () => {
     test('Se viene passato un array di post come secondo argomento, incrementa il suffisso se lo slug esiste già', () => {
       expect(createSlug('Titolo 2', posts)).toBe('titolo-2-1');
       expect(createSlug('Titolo 4', posts)).toBe('titolo-4');
+
+      // Aggiungiamo un nuovo post con lo slug generato per verificare che venga aggiunto correttamente (con suffisso incrementato se esiste già)
+      const newPost = {
+        id: 4,
+        title: 'Titolo 4',
+        slug: createSlug('Titolo 4', posts),
+      };
+      addPost(posts, newPost);
+      const addedPost = posts[posts.length - 1];
+      expect(addedPost.slug).toBe('titolo-4');
     });
   });
 
